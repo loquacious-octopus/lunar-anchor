@@ -1,0 +1,29 @@
+{
+  "slug": "geometry-inventory-validator",
+  "title": "Geometry Inventory Validator",
+  "hypothesis": "Proxy losses caused by omitted handles, holes, spokes, labels, or repeated elements can be reduced by validating generated Three.js object counts against a structured plan before rendering.",
+  "changed_files": [
+    "pipeline_service/modules/js_checker/module.py",
+    "pipeline_service/modules/js_checker/validate_runner.mjs",
+    "pipeline_service/modules/js_checker/validator/index.js",
+    "pipeline_service/modules/js_checker/validator/geometryInventory.js",
+    "pipeline_service/modules/scene_coder/agent.py",
+    "pipeline_service/pipeline/orchestrator.py"
+  ],
+  "strategy_flags": [
+    "derive_geometry_inventory_requirements_from_osd",
+    "static_ast_constructor_inventory",
+    "checker_repair_on_missing_inventory",
+    "ensemble_shadow_osd_inventory_validation"
+  ],
+  "harness_flags": [
+    "no_expensive_generation_run",
+    "cheap_static_validation_only",
+    "planner_osd_required_for_inventory_gate"
+  ],
+  "risk_notes": [
+    "Static constructor counts can be fooled by helper abstractions or unrelated meshes.",
+    "Image-direct runs without an OSD skip the inventory gate because there is no structured plan to compare against.",
+    "Ring/tire and curved-attachment requirements may reject valid box-or-cylinder approximations for those features."
+  ]
+}
